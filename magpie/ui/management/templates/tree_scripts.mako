@@ -97,7 +97,11 @@
     <div class="tree-line-item-container">
         <div class="tree-line-item-container-scrollable">
             %for perm_name in permissions:
-                ${render_resource_permissions_entry(perm_name, value)}
+                %if value["resource_type"] in permissions[perm_name]:
+                    ${render_resource_permissions_entry(perm_name, value)}
+                %else:
+                    <div class="permission-cell permission-entry"></div>
+                %endif
             %endfor
         </div>
     </div>
