@@ -1,5 +1,5 @@
 import json
-from collections import OrderedDict
+from collections import defaultdict, OrderedDict
 from datetime import datetime
 from typing import TYPE_CHECKING
 
@@ -538,12 +538,28 @@ class ManagementViews(AdminRequests, BaseViews):
         check_response(resp)
         resp_available_svc_types = get_json(resp)["services"][service_type]
 
+        path = schemas.ServiceTypeResourcesAPI.path.format(service_type=service_type)
+        resp = request_api(self.request, path, "GET")
+        check_response(resp)
+        resp_available_resource_types = get_json(resp)["resource_types"]
+
         # remove possible duplicate permissions from different services
-        resources_permission_names = set()
+        resources_permission_names = defaultdict(set)
+        resource_type_order = ["service"]
         for svc in resp_available_svc_types:
-            perm_names = {perm["name"] for perm in resp_available_svc_types[svc]["permissions"]}
-            resources_permission_names.update(perm_names)
-        resources_permission_names = sorted(resources_permission_names)
+            for perm in resp_available_svc_types[svc]["permissions"]:
+                resources_permission_names[perm["name"]].add("service")
+
+        # also get permissions from sub-resources, which may be different from the service level permissions.
+        for rsc in resp_available_resource_types:
+            resource_type_order.append(rsc["resource_type"])
+            for perm in rsc["permissions"]:
+                resources_permission_names[perm["name"]].add(rsc["resource_type"])
+
+        # sort permissions first by resource type and then by name
+        resource_type_order = dict(r[::-1] for r in enumerate(resource_type_order))
+        resources_permission_names = dict(sorted(resources_permission_names.items(), 
+                                                 key=lambda x: (min(resource_type_order[r] for r in x[1]), x[0])))
 
         resources = OrderedDict()
         for service in sorted(services):
