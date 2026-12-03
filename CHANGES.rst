@@ -9,7 +9,7 @@ Changes
 `Unreleased <https://github.com/Ouranosinc/Magpie/tree/master>`_ (latest)
 ------------------------------------------------------------------------------------
 	
-* Nothing new for the moment.
+* Ensure that ``setuptools`` version is set correctly when building image with ``Dockerfile.adapter``.
 
 .. _changes_5.5.0:
 
