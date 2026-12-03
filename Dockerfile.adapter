@@ -36,6 +36,7 @@ RUN apk update \
         postgresql-dev \
     && pip install --no-cache-dir --upgrade pip setuptools \
     && pip install --no-cache-dir -e $MAGPIE_DIR \
+    && pip install --no-cache-dir 'setuptools<82' \
     && apk --purge del .build-deps
 
 COPY ./ $MAGPIE_DIR/
