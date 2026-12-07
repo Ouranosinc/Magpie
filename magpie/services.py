@@ -1199,7 +1199,15 @@ class ServiceJupyter(ServiceInterface):
     JupyterLab instances spawned by those servers.
     """
     service_type = "jupyter"
-    permissions = [Permission.ACCESS, Permission.ADMIN, Permission.SPAWN]
+    permissions = [
+        Permission.ACCESS, 
+        Permission.ADMIN, 
+        Permission.SPAWN,
+        # following don't make sense if 'MATCH' directly on Service, 
+        # but can be set with 'RECURSIVE' for all Directory children resources
+        Permission.READ,
+        Permission.READ_WRITE,
+    ]
 
     resource_types_permissions = {
         models.Directory: [Permission.READ, Permission.READ_WRITE]
