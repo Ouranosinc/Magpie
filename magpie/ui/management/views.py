@@ -559,7 +559,7 @@ class ManagementViews(AdminRequests, BaseViews):
         # sort permissions first by resource type and then by name
         resource_type_order = dict(r[::-1] for r in enumerate(resource_type_order))
         resources_permission_names = dict(sorted(resources_permission_names.items(),
-                                                 key=lambda x: (min(resource_type_order[r] for r in x[1]), x[0])))
+                                                 key=lambda x: (max(resource_type_order[r] for r in x[1]), x[0])))
 
         resources = OrderedDict()
         for service in sorted(services):
