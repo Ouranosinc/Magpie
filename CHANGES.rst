@@ -4,7 +4,7 @@
 Changes
 *******
 
-.. _changes_latest:
+* Pin ``setuptools<82`` to ensure image built with ``Dockerfile.adapter`` runs.
 
 `Unreleased <https://github.com/Ouranosinc/Magpie/tree/master>`_ (latest)
 ------------------------------------------------------------------------------------
