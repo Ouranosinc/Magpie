@@ -1200,10 +1200,10 @@ class ServiceJupyter(ServiceInterface):
     """
     service_type = "jupyter"
     permissions = [
-        Permission.ACCESS, 
-        Permission.ADMIN, 
+        Permission.ACCESS,
+        Permission.ADMIN,
         Permission.SPAWN,
-        # following don't make sense if 'MATCH' directly on Service, 
+        # following don't make sense if 'MATCH' directly on Service,
         # but can be set with 'RECURSIVE' for all Directory children resources
         Permission.READ,
         Permission.READ_WRITE,
