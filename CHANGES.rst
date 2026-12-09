@@ -4,12 +4,19 @@
 Changes
 *******
 
-* Pin ``setuptools<82`` to ensure image built with ``Dockerfile.adapter`` runs.
-
 `Unreleased <https://github.com/Ouranosinc/Magpie/tree/master>`_ (latest)
 ------------------------------------------------------------------------------------
-	
+
+Features / Changes
+~~~~~~~~~~~~~~~~~~~~~
+
 * Display resource level permissionsions in the UI even when they differ from service level permissions.
+
+Bug Fixes
+~~~~~~~~~
+
+* Pin ``setuptools<82`` to ensure image built with ``Dockerfile.adapter`` runs.
+* Make ``batch_update_permissions`` CLI scipt runnable non-default admin user credentials and/or direct database access.
 
 .. _changes_5.5.0:
 

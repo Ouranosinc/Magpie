@@ -22,6 +22,8 @@ Available helpers:
 
     * - Command
       - Description
+    * - ``magpie_batch_update_permissions``
+      - Create or delete a set of permissions and any underlying user, group, or intermediate resource.
     * - ``magpie_batch_update_users``
       - Register or unregister users using entries provided by batch file or arguments.
     * - ``magpie_create_private_key``
