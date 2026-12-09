@@ -17,11 +17,10 @@ from typing import TYPE_CHECKING
 
 import yaml
 
-from magpie.register import magpie_register_permissions_from_config
-
 from magpie.cli.utils import make_logging_options, setup_logger_from_options
 from magpie.constants import get_constant
 from magpie.db import get_db_session_from_config_ini
+from magpie.register import magpie_register_permissions_from_config
 from magpie.utils import get_logger
 
 if TYPE_CHECKING:
@@ -58,13 +57,29 @@ def make_parser():
     api_parser = subparsers.add_parser("api")
     db_parser = subparsers.add_parser("db")
 
-    db_parser.add_argument("--ini", metavar="INI", dest="ini_config",
-                           default=get_constant("MAGPIE_INI_FILE_PATH"),
-                           help="Configuration INI file to retrieve database connection settings (default: %(default)s).")
+    db_parser.add_argument(
+        "--ini",
+        metavar="INI",
+        dest="ini_config",
+        default=get_constant("MAGPIE_INI_FILE_PATH"),
+        help="Configuration INI file to retrieve database connection settings (default: %(default)s)."
+    )
     _add_config_arg(db_parser)
-    api_parser.add_argument("-u", "--url", type=_set_env("MAGPIE_URL"), help="URL used to access the magpie service. (default: env variable: MAGPIE_URL)")
-    api_parser.add_argument("-U", "--username", type=_set_env("MAGPIE_ADMIN_USER"), help="Admin username for magpie login. (default: env variable: MAGPIE_ADMIN_USER)")
-    api_parser.add_argument("-p", "--password", type=_set_env("MAGPIE_ADMIN_PASSWORD"), help="Admin password for magpie login. (default: env variable: MAGPIE_ADMIN_PASSWORD")
+    api_parser.add_argument(
+        "-u", "--url",
+        type=_set_env("MAGPIE_URL"),
+        help="URL used to access the magpie service. (default: env variable: MAGPIE_URL)"
+    )
+    api_parser.add_argument(
+        "-U", "--username",
+        type=_set_env("MAGPIE_ADMIN_USER"),
+        help="Admin username for magpie login. (default: env variable: MAGPIE_ADMIN_USER)"
+    )
+    api_parser.add_argument(
+        "-p", "--password",
+        type=_set_env("MAGPIE_ADMIN_PASSWORD"),
+        help="Admin password for magpie login. (default: env variable: MAGPIE_ADMIN_PASSWORD"
+    )
     _add_config_arg(api_parser)
     make_logging_options(parser)
     return parser
