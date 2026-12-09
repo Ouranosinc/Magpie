@@ -41,7 +41,7 @@ def _set_env(env_var):
 
 
 def _add_config_arg(parser):
-    parser.add_argument("-c", "--config", nargs="+", type=yaml.safe_load, required=True, help=(
+    parser.add_argument("-c", "--config", action="append", type=yaml.safe_load, required=True, help=(
         "Path to a single configuration file or a directory containing configuration file that contains permissions. "
         "Can also be a valid JSON or YAML string. "
         "The option can be specified multiple times to provide multiple lookup directories or specific files to load. "
@@ -65,6 +65,8 @@ def make_parser():
         help="Configuration INI file to retrieve database connection settings (default: %(default)s)."
     )
     _add_config_arg(db_parser)
+    make_logging_options(db_parser)
+
     api_parser.add_argument(
         "-u", "--url",
         type=_set_env("MAGPIE_URL"),
@@ -76,12 +78,12 @@ def make_parser():
         help="Admin username for magpie login. (default: env variable: MAGPIE_ADMIN_USER)"
     )
     api_parser.add_argument(
-        "-p", "--password",
+        "-P", "--password",
         type=_set_env("MAGPIE_ADMIN_PASSWORD"),
         help="Admin password for magpie login. (default: env variable: MAGPIE_ADMIN_PASSWORD"
     )
     _add_config_arg(api_parser)
-    make_logging_options(parser)
+    make_logging_options(api_parser)
     return parser
 
 
