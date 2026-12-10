@@ -9,6 +9,13 @@ Changes
 `Unreleased <https://github.com/Ouranosinc/Magpie/tree/master>`_ (latest)
 ------------------------------------------------------------------------------------
 	
+* Nothing new for the moment.
+
+.. _changes_5.6.0:
+
+`5.6.0 <https://github.com/Ouranosinc/Magpie/tree/5.6.0>`_ (2026-12-10)
+------------------------------------------------------------------------------------
+	
 * Display resource level permissionsions in the UI even when they differ from service level permissions.
 
 .. _changes_5.5.0:
