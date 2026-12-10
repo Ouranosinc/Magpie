@@ -124,13 +124,12 @@ def _test_magpie_batch_update_permissions_command(api_or_db):
 
     if api_or_db == "api":
         test_args = [
-            "api",
             "-u", test_url,
             "-U", test_admin_usr,
             "-P", test_admin_pwd,
         ]
     else:
-        test_args = ["db"]
+        test_args = ["--db"]
 
     def mock_request(method, url, *args, **kwargs):
         _path = urlparse(url).path
