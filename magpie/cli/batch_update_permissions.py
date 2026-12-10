@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 
 LOGGER = get_logger(__name__,
                     message_format="%(asctime)s - %(levelname)s - %(message)s",
-                    datetime_format="%d-%b-%y %H:%M:%S", force_stdout=False)    
+                    datetime_format="%d-%b-%y %H:%M:%S", force_stdout=False)
 
 
 def make_parser():
