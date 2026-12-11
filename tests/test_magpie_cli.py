@@ -108,9 +108,7 @@ def test_magpie_batch_update_permissions_help_directly():
     assert "Magpie helper to create or delete a set of permissions." in out_lines[1]
 
 
-@runner.MAGPIE_TEST_CLI
-@runner.MAGPIE_TEST_LOCAL
-def test_magpie_batch_update_permissions_command():
+def _test_magpie_batch_update_permissions_command(api_or_db):
     test_admin_usr = get_constant("MAGPIE_TEST_ADMIN_USERNAME", raise_not_set=False, raise_missing=False)
     test_admin_pwd = get_constant("MAGPIE_TEST_ADMIN_PASSWORD", raise_not_set=False, raise_missing=False)
     if not test_admin_usr or not test_admin_pwd:
@@ -123,11 +121,15 @@ def test_magpie_batch_update_permissions_command():
     test_wps = "unittest-batch-update-perms-cmd-wps"
     test_url = "http://localhost"
     test_app = utils.get_test_magpie_app()
-    test_args = [
-        "-u", test_url,
-        "-U", test_admin_usr,
-        "-P", test_admin_pwd,
-    ]
+
+    if api_or_db == "api":
+        test_args = [
+            "-u", test_url,
+            "-U", test_admin_usr,
+            "-P", test_admin_pwd,
+        ]
+    else:
+        test_args = ["--db"]
 
     def mock_request(method, url, *args, **kwargs):
         _path = urlparse(url).path
@@ -222,6 +224,18 @@ def test_magpie_batch_update_permissions_command():
     utils.check_val_equal(len(perms_res_wps), 1)
     utils.check_val_equal(perms_res_wps[0]["name"], Permission.GET_CAPABILITIES.value)
     utils.check_val_equal(perms_res_wps[0]["type"], PermissionType.DIRECT.value)
+
+
+@runner.MAGPIE_TEST_CLI
+@runner.MAGPIE_TEST_LOCAL
+def test_magpie_batch_update_permissions_command_api():
+    _test_magpie_batch_update_permissions_command("api")
+
+
+@runner.MAGPIE_TEST_CLI
+@runner.MAGPIE_TEST_LOCAL
+def test_magpie_batch_update_permissions_command_db():
+    _test_magpie_batch_update_permissions_command("db")
 
 
 @runner.MAGPIE_TEST_CLI
