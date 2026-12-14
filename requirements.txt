@@ -36,7 +36,7 @@ python-dotenv>=1.2.4
 pyyaml>=6.0.4
 requests>=2.34.2
 requests_file
-idna>=3.20
+idna>=3.21
 simplejson
 six>=1.17.0
 sqlalchemy>=2.1.10
