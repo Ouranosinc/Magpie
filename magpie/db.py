@@ -14,6 +14,7 @@ import transaction
 from pyramid.settings import asbool
 from sqlalchemy import engine_from_config
 from sqlalchemy import exc as sa_exc
+from sqlalchemy import text
 from sqlalchemy.engine.reflection import Inspector
 from sqlalchemy.orm import configure_mappers, scoped_session
 from sqlalchemy.orm.session import Session, sessionmaker
@@ -190,9 +191,9 @@ def get_database_revision(db_session):
     """
     Obtains the database revision number employed by :mod:`alembic` for schema migration.
     """
-    query = "SELECT version_num FROM alembic_version"
+    query = text("SELECT version_num FROM alembic_version")
     result = db_session.execute(query).fetchone()
-    return result["version_num"]
+    return result.version_num
 
 
 def is_database_ready(db_session=None, container=None):

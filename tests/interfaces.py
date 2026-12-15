@@ -960,6 +960,8 @@ class Interface_MagpieAPI_NoAuth(NoAuthTestCase, BaseTestCase):
         resp = utils.test_request(self, "GET", "/version", headers=self.json_headers)
         body = utils.check_response_basic_info(resp, 200, expected_method="GET")
         utils.check_val_is_in("db_version", body)
+        utils.check_val_type(body["db_version"], six.string_types)
+        utils.check_val_true(bool(body["db_version"]), msg="db_version should be non-empty")
         utils.check_val_is_in("version", body)
         utils.check_val_type(body["version"], six.string_types)
         version_parts = body["version"].split(".")

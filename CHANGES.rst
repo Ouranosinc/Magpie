@@ -12,6 +12,11 @@ Features / Changes
 
 * Make ``batch_update_permissions`` CLI scipt runnable non-default admin user credentials and/or direct database access.
 
+Bug Fixes
+~~~~~~~~~
+
+* Fix db query to retrieve alembic version.
+
 .. _changes_5.6.0:
 
 `5.6.0 <https://github.com/Ouranosinc/Magpie/tree/5.6.0>`_ (2026-12-10)
