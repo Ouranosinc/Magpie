@@ -6,6 +6,13 @@ Changes
 
 `Unreleased <https://github.com/Ouranosinc/Magpie/tree/master>`_ (latest)
 ------------------------------------------------------------------------------------
+	
+* Nothing new for the moment.
+
+.. _changes_5.6.1:
+
+`5.6.1 <https://github.com/Ouranosinc/Magpie/tree/5.6.1>`_ (2026-12-15)
+------------------------------------------------------------------------------------
 
 Features / Changes
 ~~~~~~~~~~~~~~~~~~~~~
