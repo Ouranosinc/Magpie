@@ -45,7 +45,7 @@ sqlalchemy-utils==0.43.0  # pyup: ignore
 threddsclient>=0.4.7
 transaction
 typing_extensions
-urllib3>=2.8.0
+urllib3>=2.8.1
 webob>=1.8.11
 ziggurat_foundations==1.0.1
 zope.interface>=8.7
