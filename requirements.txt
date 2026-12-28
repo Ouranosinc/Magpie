@@ -33,7 +33,7 @@ pyramid_mako>=1.2
 pyramid_retry==2.2
 pyramid_tm>=2.7
 python-dotenv>=1.2.4
-pyyaml>=6.0.4
+pyyaml>=6.0.5
 requests>=2.34.2
 requests_file
 idna>=3.22
